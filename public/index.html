@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHISHGUARD — Email Phishing Detection Simulator</title>
+  <meta name="description" content="Simulator edukasi deteksi email phishing berbasis aturan sederhana." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 48 48" role="img" aria-label="Logo PHISHGUARD">
+          <path d="M24 3 6 10v13c0 11.6 7.7 19.6 18 22 10.3-2.4 18-10.4 18-22V10L24 3Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M16 24.5 21.5 30 33 18.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">PHISHGUARD</span>
+          <span class="brand-tagline">Email Phishing Detection Simulator</span>
+        </div>
+      </div>
+      <span class="header-badge">NPM : 24082010183 , 24082010215</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Periksa Kecurigaan Email Sebelum Anda Bertindak</h1>
+      <p class="hero-description">
+        PHISHGUARD menganalisis alamat pengirim, subjek, dan isi email menggunakan aturan deteksi
+        phishing, lalu menampilkan skor risiko beserta alasannya secara transparan.
+      </p>
+    </section>
+
+    <div class="layout-grid">
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title" class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          Analisis Email
+        </h2>
+
+        <form id="email-form" novalidate>
+          <p class="form-alert" id="form-alert" role="alert" hidden></p>
+
+          <div class="field">
+            <label for="sender">Alamat Pengirim</label>
+            <input id="sender" name="sender" type="text" inputmode="email" autocomplete="off"
+                   placeholder="contoh: admin@domain-contoh.test" maxlength="254"
+                   aria-describedby="sender-error" />
+            <p class="field-error" id="sender-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="subject">Subjek Email</label>
+            <input id="subject" name="subject" type="text" autocomplete="off"
+                   placeholder="contoh: Akun Anda Akan Diblokir!" maxlength="200"
+                   aria-describedby="subject-error" />
+            <p class="field-error" id="subject-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="body">Isi Pesan</label>
+            <textarea id="body" name="body" rows="8" maxlength="5000"
+                      placeholder="Tempelkan isi email di sini..." aria-describedby="body-error body-counter"></textarea>
+            <div class="field-foot">
+              <p class="field-error" id="body-error" role="alert"></p>
+              <span class="counter" id="body-counter">0 / 5000</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="analyze-btn">
+              <span id="analyze-label">Analisis Email</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="reset-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 12C3 7.03 7.03 3 12 3C14.39 3 16.58 3.92 18.24 5.47L21 8M21 12C21 16.97 16.97 21 12 21C9.61 21 7.42 20.08 5.76 18.53L3 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 3V8H16M3 21V16H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Reset
+            </button>
+          </div>
+
+          <div class="samples">
+            <p class="samples-title">Contoh email untuk demonstrasi:</p>
+            <div class="samples-list">
+              <button type="button" class="btn btn-sample" data-sample="normal">Email Normal</button>
+              <button type="button" class="btn btn-sample" data-sample="suspicious">Email Mencurigakan</button>
+              <button type="button" class="btn btn-sample" data-sample="phishing">Email Phishing</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="card card-info" aria-labelledby="how-title">
+        <h2 id="how-title" class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          Cara Kerja Deteksi
+        </h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div><strong>Masukkan email</strong><p>Isi alamat pengirim, subjek, dan isi pesan.</p></div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div><strong>Aturan diperiksa</strong><p>Urgensi, permintaan data pribadi, tautan mencurigakan, dan karakteristik pengirim.</p></div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div><strong>Skor dan rekomendasi</strong><p>Skor 0–100 dengan penjelasan tiap indikator yang ditemukan.</p></div>
+          </li>
+        </ol>
+        <p class="info-note">
+          Analisis berjalan sepenuhnya di server lokal. Tautan di dalam email <strong>tidak pernah dibuka</strong>.
+        </p>
+      </aside>
+    </div>
+
+    <section id="result-section" class="result-section" hidden aria-live="polite">
+      <div class="card" id="result-card">
+        <div class="result-head">
+          <div>
+            <h2 class="card-title">Hasil Analisis</h2>
+            <p class="result-sub">Analisis berbasis aturan, bukan probabilitas.</p>
+          </div>
+          <span id="risk-badge" class="badge">-</span>
+        </div>
+
+        <div class="score-block">
+          <div class="score-value"><span id="score-number">0</span><span class="score-max">/100</span></div>
+          <div class="score-meta">
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="score-progress">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p class="score-caption" id="score-caption"></p>
+          </div>
+        </div>
+
+        <p class="no-indicator" id="no-indicator" hidden>
+          Tidak ditemukan indikator mencurigakan. Meskipun demikian, email tetap perlu diperiksa
+          secara manual — hasil ini bukan jaminan bahwa email aman.
+        </p>
+
+        <div id="categories" class="categories"></div>
+
+        <div class="recommendations">
+          <h3>Rekomendasi</h3>
+          <ul id="recommendations-list"></ul>
+        </div>
+
+        <p class="result-disclaimer">
+          Skor ini adalah indeks indikatif berbasis aturan, bukan probabilitas bahwa email benar-benar
+          phishing. Skor rendah bukan jaminan aman, dan skor tinggi bukan bukti berbahaya.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-copyright">© 2026 PHISHGUARD. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

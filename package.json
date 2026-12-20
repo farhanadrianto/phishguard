@@ -1,0 +1,16 @@
+{
+  "name": "phishguard",
+  "version": "1.0.0",
+  "description": "PHISHGUARD - Email Phishing Detection Simulator (rule-based, educational)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
