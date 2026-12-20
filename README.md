@@ -36,7 +36,6 @@ serta rekomendasi tindakan.
 ## Instalasi
 
 ```bash
-cd phishguard
 npm install
 ```
 
